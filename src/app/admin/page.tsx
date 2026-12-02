@@ -33,6 +33,7 @@ export default function AdminProductionDashboardPage() {
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [error, setError] = useState<string>('');
+  const [authChecked, setAuthChecked] = useState<boolean>(false);
   const [loading, setLoading] = useState(true);
   const [selectedXero, setSelectedXero] = useState<OrderRecord | null>(null);
 
@@ -40,17 +41,33 @@ export default function AdminProductionDashboardPage() {
     setLoading(true);
     setError('');
     try {
+      // Fast role check before querying orders/analytics
+      const meRes = await fetch('/api/auth/me', { cache: 'no-store' });
+      const meData = await meRes.json();
+      if (!meData.user || meData.user.role !== 'admin') {
+        setError('Admin access required. Please sign in with the Demo Admin account.');
+        setAuthChecked(true);
+        setLoading(false);
+        return;
+      }
+
       const params = new URLSearchParams({ scope: 'all' });
       if (statusFilter !== 'ALL') params.set('status', statusFilter);
       if (searchQuery.trim()) params.set('q', searchQuery.trim());
 
       const [ordRes, anaRes] = await Promise.all([
-        fetch(`/api/orders?${params.toString()}`),
-        fetch('/api/admin/analytics'),
+        fetch(`/api/orders?${params.toString()}`, { cache: 'no-store' }),
+        fetch('/api/admin/analytics', { cache: 'no-store' }),
       ]);
 
-      if (ordRes.status === 401 || ordRes.status === 403 || anaRes.status === 403) {
+      if (
+        ordRes.status === 401 ||
+        ordRes.status === 403 ||
+        anaRes.status === 401 ||
+        anaRes.status === 403
+      ) {
         setError('Admin access required. Please sign in with the Demo Admin account.');
+        setAuthChecked(true);
         setLoading(false);
         return;
       }
@@ -59,8 +76,10 @@ export default function AdminProductionDashboardPage() {
       const anaData = await anaRes.json();
       setOrders(ordData.orders ?? []);
       setAnalytics(anaData);
+      setAuthChecked(true);
     } catch {
       setError('Failed to load production console.');
+      setAuthChecked(true);
     } finally {
       setLoading(false);
     }
@@ -90,6 +109,14 @@ export default function AdminProductionDashboardPage() {
     });
     if (res.ok) loadData();
   };
+
+  if (!authChecked) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 font-mono text-sm">
+        Verifying production access...
+      </div>
+    );
+  }
 
   if (error) {
     return (

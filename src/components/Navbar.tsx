@@ -26,7 +26,7 @@ export default function Navbar() {
 
   const loadUser = async () => {
     try {
-      const res = await fetch('/api/auth/me');
+      const res = await fetch('/api/auth/me', { cache: 'no-store' });
       const data = await res.json();
       setUser(data.user ?? null);
     } catch {
@@ -71,10 +71,13 @@ export default function Navbar() {
   };
 
   const handleLogout = async () => {
-    await fetch('/api/auth/logout', { method: 'POST' });
-    setUser(null);
-    router.push('/');
-    router.refresh();
+    try {
+      await fetch('/api/auth/logout', { method: 'POST', cache: 'no-store' });
+    } finally {
+      setUser(null);
+      router.push('/');
+      router.refresh();
+    }
   };
 
   const fillDemo = (role: 'customer' | 'admin') => {
@@ -139,6 +142,7 @@ export default function Navbar() {
                   </Link>
                 )}
                 <button
+                  type="button"
                   onClick={handleLogout}
                   title="Sign out"
                   className="p-2 rounded border border-stone-300 hover:bg-stone-200/70 transition-colors"
@@ -148,6 +152,7 @@ export default function Navbar() {
               </>
             ) : (
               <button
+                type="button"
                 onClick={() => setModalOpen(true)}
                 className="px-4 py-2 rounded bg-copper-500 text-white hover:bg-copper-600 transition-colors font-semibold"
               >
@@ -162,6 +167,7 @@ export default function Navbar() {
         <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-stone-50 border border-stone-300 rounded-lg max-w-md w-full p-6 shadow-xl relative">
             <button
+              type="button"
               onClick={() => setModalOpen(false)}
               className="absolute top-4 right-4 p-1 rounded hover:bg-stone-200"
             >
@@ -278,6 +284,7 @@ export default function Navbar() {
                 <>
                   New here?{' '}
                   <button
+                    type="button"
                     onClick={() => {
                       setMode('register');
                       setError('');
@@ -291,6 +298,7 @@ export default function Navbar() {
                 <>
                   Already have an account?{' '}
                   <button
+                    type="button"
                     onClick={() => {
                       setMode('login');
                       setError('');

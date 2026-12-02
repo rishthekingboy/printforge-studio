@@ -337,7 +337,7 @@ export default function DesignerClient({
   const bleed = product.print_zone_json.bleedMm ?? 3;
   const safe = product.print_zone_json.safeMarginMm ?? 4;
   const scalePxPerMm = Math.min(
-    440 / (config.widthMm + bleed * 2),
+    300 / (config.widthMm + bleed * 2),
     320 / (config.heightMm + bleed * 2)
   );
 
@@ -379,7 +379,7 @@ export default function DesignerClient({
 
       <div className="grid lg:grid-cols-12 gap-6">
         {/* Left: Parameter-Driven Product Configurator */}
-        <aside className="lg:col-span-4 space-y-4">
+        <aside className="lg:col-span-4 min-w-0 space-y-4">
           <div className="p-5 rounded-lg bg-white border border-stone-300 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-display font-bold text-base">
@@ -725,7 +725,7 @@ export default function DesignerClient({
         </aside>
 
         {/* Right: Constrained Web-to-Print Canvas + Upload + CSV Merge */}
-        <section className="lg:col-span-8 space-y-4">
+        <section className="lg:col-span-8 min-w-0 space-y-4">
           <div className="bg-white border border-stone-300 rounded-lg overflow-hidden">
             {/* Mode Tabs */}
             <div className="border-b border-stone-300 bg-stone-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
@@ -799,7 +799,7 @@ export default function DesignerClient({
             </div>
 
             {activeTab === 'designer' && (
-              <div className="p-6 bg-industrial-grid flex flex-col items-center">
+              <div className="p-3 sm:p-6 bg-industrial-grid flex flex-col items-center w-full overflow-x-auto">
                 <div className="mb-3 flex flex-wrap items-center gap-4 text-[11px] font-mono text-stone-800/75">
                   <span className="inline-flex items-center gap-1">
                     <Lock className="w-3 h-3 text-forest-600" />
