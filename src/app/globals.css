@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-stone-50: #FAF9F6;
+  --color-stone-100: #F6F4EF;
+  --color-stone-200: #EAE5DC;
+  --color-stone-300: #D8D0C3;
+  --color-stone-800: #272A2E;
+  --color-stone-900: #14171A;
+
+  --color-copper-500: #C2592B;
+  --color-copper-600: #A6461D;
+  --color-copper-700: #8A3714;
+
+  --color-forest-600: #1F4E3D;
+  --color-forest-700: #163A2D;
+
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-space), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+:root {
+  --bg-base: #f6f4ef;
+  --ink-primary: #14171a;
+  --accent-copper: #c2592b;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Remove harsh white native browser number spinners across light & dark inputs */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* Subtle architectural grid texture for boutique-industrial feel */
+.bg-industrial-grid {
+  background-image: linear-gradient(to right, rgba(20, 23, 26, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 23, 26, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
